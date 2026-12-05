@@ -4,136 +4,326 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>يوسف صابر | أتمتة، تحليل بيانات وخدمات رقمية</title>
-<meta name="description" content="يوسف صابر: أتمتة سير العمل باستخدام n8n، مساعدات ذكية، Excel وتحليل البيانات، تحويل PDF، ترجمة، وتأمين المواقع بشهادة SSL. أعمال وخدمات على مستقل وخمسات.">
+<meta name="description" content="يوسف صابر: أتمتة سير العمل بـ n8n، مساعدات ذكية، Excel وتحليل البيانات، تحويل PDF، ترجمة، وتأمين المواقع بشهادة SSL.">
 <meta property="og:title" content="يوسف صابر | أتمتة، تحليل بيانات وخدمات رقمية">
 <meta property="og:description" content="أحوّل المهام المتكررة إلى أنظمة تعمل تلقائيًا.">
-<meta name="theme-color" content="#0b1220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
 <style>
-:root{--bg:#0b1220;--bg2:#101a2e;--card:#142038;--line:#243452;--tx:#e8edf6;--mu:#9fb0cc;--gold:#e5b75c;--teal:#4fd1c5}
+:root{--pr:#ffa500;--pr2:#ffb733;--prd:#e6940a;--bg:#f5f5f5;--card:#fff;--tx:#2b2b2b;--mu:#666;--mu2:#999;--line:#ececec;--sh:0 4px 18px rgba(0,0,0,.08);--shh:0 10px 28px rgba(0,0,0,.14);--soft:#fff4de;--side:#fff}
+[data-theme=dark]{--bg:#1d1d1d;--card:#2a2a2a;--tx:#f2f2f2;--mu:#bdbdbd;--mu2:#8c8c8c;--line:#383838;--sh:0 4px 18px rgba(0,0,0,.35);--shh:0 10px 28px rgba(0,0,0,.5);--soft:#3a2f18;--side:#242424}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9;font-size:16.5px;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.logo{font-weight:700;color:var(--gold)}
-nav{display:flex;gap:18px;font-size:15px;color:var(--mu)}
-nav a:hover{color:var(--tx)}
-@media(max-width:640px){nav a:nth-child(n+4){display:none}nav{gap:14px}}
-.hero{padding:72px 0 56px;background:radial-gradient(900px 400px at 85% -10%,rgba(79,209,197,.14),transparent),radial-gradient(700px 400px at 10% 10%,rgba(229,183,92,.12),transparent)}
-.tag{display:inline-block;border:1px solid var(--line);color:var(--teal);padding:3px 14px;border-radius:99px;font-size:14px;margin-bottom:18px}
-h1{font-size:clamp(34px,7vw,60px);line-height:1.25;font-weight:700}
-h1 span{color:var(--gold)}
-.lead{color:var(--mu);max-width:680px;margin:18px 0 28px;font-size:clamp(17px,2.4vw,20px)}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{padding:12px 24px;border-radius:12px;font-weight:600;border:1px solid var(--line);transition:.2s}
-.btn.p{background:var(--gold);color:#16120a;border-color:var(--gold)}
-.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:44px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.stat b{display:block;font-size:26px;color:var(--gold)}
-.stat small{color:var(--mu)}
-section{padding:60px 0}
-section:nth-of-type(even){background:var(--bg2)}
-h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:8px}
-.sub{color:var(--mu);margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}
-.card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card .n{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:1px}
-.card h3{font-size:20px;margin:4px 0 8px}
-.card p{color:var(--mu);font-size:16px}
-.card .go{display:inline-block;margin-top:12px;color:var(--teal);font-size:15px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:var(--card);border:1px solid var(--line);padding:6px 16px;border-radius:99px;font-size:15px}
-.skillgroup{margin-bottom:26px}
-.skillgroup h3{font-size:17px;color:var(--gold);margin-bottom:10px}
-.tl{border-inline-start:2px solid var(--line);padding-inline-start:22px;display:grid;gap:26px}
-.tl div{position:relative}
-.tl div::before{content:"";position:absolute;inset-inline-start:-30px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
-.tl h3{font-size:19px}
-.tl em{color:var(--teal);font-style:normal;font-size:14px}
-.tl p{color:var(--mu);font-size:16px}
-.note{margin-top:22px;color:var(--mu);font-size:14px}
-.contact{text-align:center}
-.contact .btns{justify-content:center;margin-top:20px}
-footer{padding:26px 0;text-align:center;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}
+svg.i{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--pr);color:#1b1200;padding:11px 26px;border-radius:10px;font-weight:700;border:2px solid var(--pr);cursor:pointer;font-family:inherit;font-size:16px;transition:.2s}
+.btn:hover{background:var(--prd);border-color:var(--prd);transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--tx);border-color:var(--line)}
+.btn.o:hover{border-color:var(--pr);background:transparent}
+/* top bar (mobile) */
+.top{position:fixed;inset:0 0 auto 0;height:64px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--bg);transition:background .3s}
+.ib{width:42px;height:42px;border-radius:10px;border:0;background:var(--pr);color:#1b1200;display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh)}
+.ib svg{width:22px;height:22px}
+.menu{position:fixed;top:64px;inset-inline:16px;background:var(--card);border-radius:16px;box-shadow:var(--shh);padding:10px;z-index:49;display:none}
+.menu.open{display:block}
+.menu a{display:block;padding:10px 16px;border-radius:10px;font-weight:600}
+.menu a:hover{background:var(--soft);color:var(--prd)}
+.side{display:none}
+main{padding-top:64px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+/* hero */
+.hero{padding:26px 0 40px}
+.herobox{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:26px 22px;display:grid;gap:22px;text-align:center;justify-items:center;overflow:hidden}
+.ph{position:relative;width:min(250px,70%);aspect-ratio:4/5}
+.ph::before,.ph::after{content:"";position:absolute;background:var(--pr);opacity:.9;z-index:0}
+.ph::before{width:70px;height:70px;border-radius:50%;top:-14px;inset-inline-start:-26px}
+.ph::after{width:56px;height:56px;bottom:26px;inset-inline-end:-22px;border-radius:10px;background:var(--pr2)}
+.ph .tri{position:absolute;width:64px;height:58px;background:var(--pr2);clip-path:polygon(50% 0,0 100%,100% 100%);bottom:-12px;inset-inline-start:-18px;z-index:0}
+.ph .frame{position:relative;z-index:1;width:100%;height:100%;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#2c2c2c,#111);display:grid;place-items:center;box-shadow:var(--shh)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ph .mono{font-size:76px;font-weight:700;color:var(--pr);letter-spacing:2px}
+.hi{color:var(--mu);font-size:18px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.3;font-weight:700}
+h1 em{font-style:normal;color:var(--pr)}
+.role{font-size:clamp(20px,4.5vw,28px);font-weight:700;color:var(--pr);min-height:1.5em}
+.role::after{content:"";display:inline-block;width:2px;height:1em;background:var(--pr);margin-inline-start:4px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero p.d{color:var(--mu);max-width:560px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+/* sections */
+section{padding:44px 0}
+h2{font-size:clamp(24px,5vw,32px);text-align:center;margin-bottom:6px}
+h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--pr);margin:8px auto 0}
+.sub{text-align:center;color:var(--mu);margin:12px auto 28px;max-width:560px}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:22px;transition:.25s;border:1px solid transparent}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shh);border-color:var(--pr)}
+.sv{text-align:center}
+.sv .ic{width:54px;height:54px;border-radius:14px;background:var(--soft);color:var(--pr);display:grid;place-items:center;margin:0 auto 12px}
+.sv .ic svg{width:26px;height:26px}
+.sv h3{font-size:18px;margin-bottom:4px}
+.sv p{color:var(--mu);font-size:15px;line-height:1.8}
+/* about */
+.about{display:grid;gap:18px}
+.about .txt p{color:var(--mu);margin-bottom:12px}
+.info{display:grid;gap:10px}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.info b{color:var(--mu2);font-weight:500}
+.info span{font-weight:600;text-align:end}
+/* skills */
+.sk h3{font-size:16px;color:var(--prd);margin-bottom:10px}
+[data-theme=dark] .sk h3{color:var(--pr)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);padding:3px 14px;border-radius:99px;font-size:14.5px;font-weight:500}
+/* work */
+.work{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:140px;display:grid;place-items:center;color:#1b1200;position:relative;overflow:hidden}
+.thumb svg{width:56px;height:56px;stroke-width:1.5;position:relative;z-index:1}
+.thumb::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.22);top:-50px;inset-inline-end:-40px}
+.t1{background:linear-gradient(135deg,#ffb733,#ff8c00)}.t2{background:linear-gradient(135deg,#ffd27a,#ffa500)}.t3{background:linear-gradient(135deg,#ffa500,#e07a00)}.t4{background:linear-gradient(135deg,#ffc24d,#f08f00)}.t5{background:linear-gradient(135deg,#ffcf70,#ff9f1a)}.t6{background:linear-gradient(135deg,#333,#111);color:var(--pr)}
+.work .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;background:var(--soft);color:var(--prd);font-size:12.5px;font-weight:700;padding:1px 12px;border-radius:99px}
+[data-theme=dark] .tag{color:var(--pr)}
+.work h3{font-size:18px}
+.work p{color:var(--mu);font-size:15px;flex:1}
+.work .go{color:var(--prd);font-weight:700;font-size:14.5px}
+[data-theme=dark] .work .go{color:var(--pr)}
+.note{text-align:center;color:var(--mu2);font-size:14px;margin-top:18px}
+/* process */
+.steps{counter-reset:s}
+.step{position:relative;padding-inline-start:64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:0;width:44px;height:44px;border-radius:12px;background:var(--pr);color:#1b1200;font-weight:700;font-size:20px;display:grid;place-items:center}
+.step h3{font-size:17px}.step p{color:var(--mu);font-size:15px}
+/* timeline */
+.tl{display:grid;gap:14px}
+.tl .card{display:grid;gap:2px}
+.tl em{font-style:normal;color:var(--prd);font-weight:700;font-size:14px}
+[data-theme=dark] .tl em{color:var(--pr)}
+.tl h3{font-size:17.5px}.tl p{color:var(--mu);font-size:15px}
+.rv{display:grid;gap:10px;align-content:start}
+.stars{color:var(--pr);font-size:22px;letter-spacing:3px}
+.rv blockquote{font-size:19px;font-weight:600;line-height:1.7}
+.rv blockquote::before{content:"\201C";color:var(--pr);font-size:34px;line-height:0;margin-inline-end:4px;vertical-align:-10px}
+.rv figcaption{color:var(--mu);font-size:15px}.rv figcaption b{color:var(--tx)}
+.rv .go{color:var(--prd);font-weight:700;font-size:14.5px}
+[data-theme=dark] .rv .go{color:var(--pr)}
+.exr h3{font-size:18px;margin-bottom:8px}
+.exr ul{list-style:none;display:grid;gap:8px}
+.exr li{position:relative;padding-inline-start:22px;color:var(--mu);font-size:15px}
+.exr li::before{content:"";position:absolute;inset-inline-start:0;top:11px;width:9px;height:9px;border-radius:50%;background:var(--pr)}
+/* contact */
+.ct{text-align:center;display:grid;gap:14px;justify-items:center}
+.mail{font-size:clamp(17px,4.6vw,24px);font-weight:700;color:var(--prd);direction:ltr;word-break:break-all}
+[data-theme=dark] .mail{color:var(--pr)}
+footer{text-align:center;color:var(--mu2);font-size:14px;padding:26px 0 40px}
+.up{position:fixed;bottom:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;background:var(--pr);color:#1b1200;display:grid;place-items:center;box-shadow:var(--shh);z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.up.show{opacity:1;pointer-events:auto}
+@media(min-width:640px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:992px){
+.top{display:none}.menu{display:none!important}
+main{padding-top:0;margin-inline-start:300px}
+.side{display:flex;flex-direction:column;gap:14px;position:fixed;inset-block:0;inset-inline-start:0;width:300px;background:var(--side);padding:24px 22px;overflow-y:auto;box-shadow:var(--sh);z-index:30;transition:background .3s}
+.side .av{width:104px;height:104px;border-radius:18px;overflow:hidden;margin:0 auto;background:linear-gradient(160deg,#2c2c2c,#111);position:relative;display:grid;place-items:center;color:var(--pr);font-weight:700;font-size:38px}
+.side .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.side h4{text-align:center;font-size:19px;line-height:1.4}
+.side .rl{text-align:center;color:var(--mu);font-size:14px;margin-top:-10px}
+.side h5{font-size:15px;margin-top:6px}
+.bar{display:grid;gap:3px;font-size:13.5px;color:var(--mu)}
+.bar i{display:block;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--pr);border-radius:6px}
+.sidenav{display:grid;gap:2px;margin-top:4px}
+.sidenav a{padding:5px 12px;border-radius:8px;font-size:14.5px;font-weight:600;color:var(--mu)}
+.sidenav a:hover{background:var(--soft);color:var(--prd)}
+.themebtn{position:fixed;top:18px;inset-inline-end:18px;z-index:40}
+.hero{padding-top:40px}
+.herobox{grid-template-columns:1.1fr .9fr;text-align:start;justify-items:stretch;padding:40px 44px;align-items:center}
+.herobox .ph{order:2;justify-self:center;width:min(300px,100%)}
+.herobox .tx{order:1;display:grid;gap:12px}
+.hbtns{justify-content:flex-start}
+.g3{grid-template-columns:repeat(3,1fr)}
+.about{grid-template-columns:1.2fr .8fr}
+.g2d{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:992px){.mobonly{display:none}}
+@media(max-width:991px){.deskonly{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="#top">يوسف صابر</a>
-<nav><a href="#services">الخدمات</a><a href="#work">الأعمال</a><a href="#skills">المهارات</a><a href="#about">الخبرة</a><a href="#contact">تواصل</a></nav></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/></symbol>
+<symbol id="bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h3"/></symbol>
+<symbol id="cheque" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h8M6 14h5M16 15l1.5 1.5L20 13"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+<symbol id="lang" viewBox="0 0 24 24"><path d="M3 5h10M8 3v2M5 9c1 3 4 6 7 7M11 9c-1 3-4 6-7 7M14 20l4-10 4 10M15.5 17h5"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</defs></svg>
 
-<main id="top">
-<div class="hero"><div class="wrap">
-<span class="tag">متاح لمشاريع جديدة</span>
-<h1>أحوّل المهام المتكررة إلى <span>أنظمة تعمل تلقائيًا</span></h1>
-<p class="lead">أنا يوسف صابر. أبني حلول أتمتة ومساعدات ذكية بـ n8n وواجهات برمجة التطبيقات، وأجهّز جداول Excel ولوحات بيانات، وأقدّم خدمات عملية مثل تحويل PDF والترجمة وتأمين المواقع بشهادة SSL. أشرح كل خطوة وأسلّم نتيجة جاهزة للاستخدام.</p>
-<div class="btns"><a class="btn p" href="#contact">ابدأ مشروعك</a><a class="btn" href="#work">شاهد النماذج</a></div>
-<div class="stats">
-<div class="stat"><b>5</b><small>خدمات جاهزة على خمسات</small></div>
-<div class="stat"><b>9</b><small>أعمال في معرض مستقل</small></div>
-<div class="stat"><b>عربي + EN</b><small>تسليم بلغتين</small></div>
-<div class="stat"><b>مصر</b><small>أعمل عن بُعد</small></div>
-</div></div></div>
+<header class="top">
+<button class="ib" id="mb" aria-label="القائمة" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+<button class="ib tg" aria-label="تبديل الوضع"><svg class="i"><use href="#moon"/></svg></button>
+</header>
+<nav class="menu" id="menu">
+<a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#about">عني</a><a href="#skills">المهارات</a><a href="#work">الأعمال</a><a href="#reviews">رأي عميل</a><a href="#exp">الخبرة</a><a href="#contact">تواصل</a>
+</nav>
+<button class="ib tg themebtn deskonly" aria-label="تبديل الوضع"><svg class="i"><use href="#moon"/></svg></button>
 
-<section id="services"><div class="wrap">
-<h2>ماذا أقدّم</h2><p class="sub">خدمات محددة، بمخرجات واضحة، وتوثيق لكل خطوة.</p>
-<div class="grid">
-<div class="card"><span class="n">01</span><h3>أتمتة سير العمل</h3><p>ربط البريد والتقويم والجداول وتيليجرام وواتساب في مسار واحد يعمل وحده، مع معالجة الأخطاء والتنبيهات.</p></div>
-<div class="card"><span class="n">02</span><h3>مساعد ذكي خاص</h3><p>بوت يرد على العملاء أو يُنجز مهام داخلية، مربوط ببياناتك وبحدود واضحة لما يُسمح له بفعله.</p></div>
-<div class="card"><span class="n">03</span><h3>Excel ولوحات بيانات</h3><p>تنظيف البيانات، جداول مخزون ومبيعات، ولوحات مؤشرات تلخّص الأرقام بدل إعداد التقرير يدويًا.</p></div>
-<div class="card"><span class="n">04</span><h3>تحويل PDF عربي</h3><p>تحويل ملفات PDF العربية إلى Word أو Excel قابل للتعديل، مع الحفاظ على النص والجداول.</p></div>
-<div class="card"><span class="n">05</span><h3>تصميم بطاقات أعمال</h3><p>بطاقة جاهزة للطباعة بصيغتي JPG وPDF بدقة 300 DPI.</p></div>
-<div class="card"><span class="n">06</span><h3>أداة طباعة الشيكات</h3><p>صفحة HTML واحدة تعمل بدون إنترنت، تكتب المبلغ بالحروف (تفقيط) وتطبع على الشيك.</p></div>
-<div class="card"><span class="n">07</span><h3>SSL وتأمين الموقع</h3><p>تثبيت شهادة SSL وتحويل الموقع إلى HTTPS، مع تقرير قبل وبعد.</p></div>
-<div class="card"><span class="n">08</span><h3>ترجمة إنجليزي ↔ عربي</h3><p>ترجمة بشرية دقيقة للمستندات والمحتوى، مع مراجعة قبل التسليم.</p></div>
+<aside class="side">
+<div class="av"><span>ي</span><img src="photo.jpg" alt="يوسف صابر" onerror="this.remove()"></div>
+<h4>يوسف صابر</h4>
+<div class="rl">أتمتة وتحليل بيانات وخدمات رقمية</div>
+<div class="info" style="margin-top:2px">
+<div><b>الخبرة</b><span>دعم فني وعمل حر</span></div>
+<div><b>التعليم</b><span>بكالوريوس تجارة</span></div>
+<div><b>الموقع</b><span>مصر، عن بُعد</span></div>
 </div>
-<div class="btns" style="margin-top:28px"><a class="btn p" href="https://khamsat.com/user/youssef-saber" target="_blank" rel="noopener">اطلب الخدمة على خمسات</a></div>
+<h5>اللغات</h5>
+<div class="bar"><div>العربية، لغة أم</div><i><b style="width:100%"></b></i></div>
+<div class="bar"><div>الإنجليزية، متوسط</div><i><b style="width:60%"></b></i></div>
+<h5>القائمة</h5>
+<div class="sidenav"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#about">عني</a><a href="#skills">المهارات</a><a href="#work">الأعمال</a><a href="#reviews">رأي عميل</a><a href="#exp">الخبرة</a><a href="#contact">تواصل</a></div>
+<a class="btn" href="#contact" style="justify-content:center;margin-top:auto">تواصل معي</a>
+</aside>
+
+<main>
+<section class="hero" id="home" style="padding-bottom:20px"><div class="wrap">
+<div class="herobox">
+<div class="ph"><span class="tri"></span><div class="frame"><span class="mono">ي</span><img src="photo.jpg" alt="صورة يوسف صابر" onerror="this.remove()"></div></div>
+<div class="tx">
+<div class="hi">مرحبًا، أنا</div>
+<h1>يوسف <em>صابر</em></h1>
+<div class="role" id="role">أتمتة سير العمل</div>
+<p class="d">أحوّل المهام المتكررة إلى أنظمة تعمل تلقائيًا. أبني مساعدات ذكية بـ n8n، وأجهّز جداول Excel ولوحات بيانات، وأقدّم تحويل PDF والترجمة وتأمين المواقع بشهادة SSL، وأشرح كل خطوة وأسلّم نتيجة جاهزة للاستخدام.</p>
+<div class="hbtns"><a class="btn" href="#contact"><svg class="i"><use href="#mail"/></svg>تواصل معي</a><a class="btn o" href="#work">شاهد أعمالي</a></div>
+</div></div>
 </div></section>
 
-<section id="work"><div class="wrap">
-<h2>نماذج من أعمالي</h2><p class="sub">خمسة نماذج توضيحية، كل واحد مرفق معه ملف حقيقي يمكن فتحه وتجربته.</p>
-<div class="grid">
-<a class="card" href="https://mostaql.com/portfolio/3964523" target="_blank" rel="noopener"><span class="n">PDF</span><h3>تحويل PDF عربي إلى Word وExcel</h3><p>ملف PDF أصلي من صفحتين مع نسخة Word وجدول Excel بالأرقام نفسها.</p><span class="go">افتح النموذج ←</span></a>
-<a class="card" href="https://mostaql.com/portfolio/3964526" target="_blank" rel="noopener"><span class="n">DESIGN</span><h3>بطاقة أعمال</h3><p>وجهان بمقاس 9×5 سم جاهزان للمطبعة مع صورتي الوجه والظهر.</p><span class="go">افتح النموذج ←</span></a>
-<a class="card" href="https://mostaql.com/portfolio/3964527" target="_blank" rel="noopener"><span class="n">TOOL</span><h3>برنامج طباعة الشيكات</h3><p>ملف HTML يعمل فعلًا بدون إنترنت، مع صورة للبرنامج أثناء الاستخدام.</p><span class="go">افتح النموذج ←</span></a>
-<a class="card" href="https://mostaql.com/portfolio/3964528" target="_blank" rel="noopener"><span class="n">SECURITY</span><h3>شهادة SSL وتأمين الموقع</h3><p>تقرير قبل وبعد وملف إعداد nginx جاهز للتطبيق.</p><span class="go">افتح النموذج ←</span></a>
-<a class="card" href="https://mostaql.com/portfolio/3964529" target="_blank" rel="noopener"><span class="n">TRANSLATION</span><h3>ترجمة إنجليزي ↔ عربي</h3><p>ملف PDF بالنص الإنجليزي والترجمة العربية جنبًا إلى جنب.</p><span class="go">افتح النموذج ←</span></a>
-<a class="card" href="https://mostaql.com/u/joosa/portfolio" target="_blank" rel="noopener"><span class="n">ALL</span><h3>كل الأعمال على مستقل</h3><p>المعرض الكامل، وفيه أنظمة الأتمتة والمساعدات الذكية.</p><span class="go">المعرض الكامل ←</span></a>
+<section id="services"><div class="wrap">
+<h2>خدماتي</h2><p class="sub">ثماني خدمات بمخرجات واضحة وتوثيق لكل خطوة.</p>
+<div class="grid g3">
+<div class="card sv"><div class="ic"><svg class="i"><use href="#flow"/></svg></div><h3>أتمتة سير العمل</h3><p>ربط البريد والتقويم والجداول وتيليجرام وواتساب في مسار واحد يعمل وحده، مع معالجة الأخطاء والتنبيهات.</p></div>
+<div class="card sv"><div class="ic"><svg class="i"><use href="#bot"/></svg></div><h3>مساعد ذكي خاص</h3><p>بوت يرد على العملاء أو يُنجز مهام داخلية، مربوط ببياناتك وبحدود واضحة لما يُسمح له بفعله.</p></div>
+<div class="card sv"><div class="ic"><svg class="i"><use href="#chart"/></svg></div><h3>Excel ولوحات بيانات</h3><p>تنظيف البيانات، جداول مخزون ومبيعات، ولوحات مؤشرات تلخّص الأرقام بدل إعداد التقرير يدويًا.</p></div>
+<div class="card sv"><div class="ic"><svg class="i"><use href="#file"/></svg></div><h3>تحويل PDF عربي</h3><p>تحويل ملفات PDF العربية إلى Word أو Excel قابل للتعديل، مع الحفاظ على النص والجداول.</p></div>
+<div class="card sv"><div class="ic"><svg class="i"><use href="#card"/></svg></div><h3>تصميم بطاقات أعمال</h3><p>بطاقة جاهزة للطباعة بصيغتي JPG وPDF بدقة 300 DPI.</p></div>
+<div class="card sv"><div class="ic"><svg class="i"><use href="#cheque"/></svg></div><h3>أداة طباعة الشيكات</h3><p>صفحة HTML واحدة تعمل بدون إنترنت، تكتب المبلغ بالحروف (تفقيط) وتطبع على الشيك.</p></div>
+<div class="card sv"><div class="ic"><svg class="i"><use href="#lock"/></svg></div><h3>SSL وتأمين الموقع</h3><p>تثبيت شهادة SSL وتحويل الموقع إلى HTTPS، مع تقرير قبل وبعد.</p></div>
+<div class="card sv"><div class="ic"><svg class="i"><use href="#lang"/></svg></div><h3>ترجمة إنجليزي ↔ عربي</h3><p>ترجمة بشرية دقيقة للمستندات والمحتوى، مع مراجعة قبل التسليم.</p></div>
 </div>
-<p class="note">النماذج الخمسة توضيحية أنشأتها لعرض طريقة العمل، وليست مشاريع لعملاء سابقين.</p>
+<p class="note"><a href="https://khamsat.com/user/youssef-saber" target="_blank" rel="noopener" class="btn" style="margin-top:6px">اطلب الخدمة على خمسات</a></p>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>عني</h2>
+<div class="about" style="margin-top:28px">
+<div class="card txt about-t"><p>أعمل على بناء أنظمة أتمتة ومساعدات ذكية تعمل فعليًا، وأربط البريد والتقويم والجداول وقنوات المحادثة مثل تيليجرام وواتساب بنماذج ذكاء اصطناعي تنفّذ الخطوات داخل حدود يحددها العميل.</p><p>خلفيتي في الدعم الفني وخدمة العملاء، ثم العمل الحر في Excel وتحليل البيانات والترجمة، تجعلني أفهم المطلوب بسرعة وأسلّم نتيجة قابلة للاستخدام مع شرح طريقة التشغيل.</p></div>
+<div class="card info">
+<div><b>الاسم</b><span>يوسف صابر</span></div>
+<div><b>الموقع</b><span>مصر، عن بُعد</span></div>
+<div><b>اللغات</b><span>العربية، الإنجليزية</span></div>
+<div><b>التخصص</b><span>أتمتة وبيانات</span></div>
+<div><b>الحالة</b><span>متاح لمشاريع جديدة</span></div>
+</div></div>
 </div></section>
 
 <section id="skills"><div class="wrap">
 <h2>المهارات</h2><p class="sub">الأدوات التي أعمل بها فعليًا.</p>
-<div class="skillgroup"><h3>الأتمتة والذكاء الاصطناعي</h3><div class="chips"><span class="chip">n8n</span><span class="chip">REST APIs</span><span class="chip">Webhooks</span><span class="chip">بوتات تيليجرام</span><span class="chip">واتساب</span><span class="chip">نماذج الذكاء الاصطناعي</span><span class="chip">Python</span></div></div>
-<div class="skillgroup"><h3>البيانات والمكتب</h3><div class="chips"><span class="chip">Excel</span><span class="chip">لوحات البيانات</span><span class="chip">تنظيف البيانات</span><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">إدخال البيانات</span></div></div>
-<div class="skillgroup"><h3>الدعم الفني والأنظمة</h3><div class="chips"><span class="chip">Windows</span><span class="chip">Windows Server</span><span class="chip">أساسيات الشبكات</span><span class="chip">Oracle Siebel CRM</span><span class="chip">SSL / HTTPS</span><span class="chip">دعم وتدريب المستخدمين</span></div></div>
-<div class="skillgroup"><h3>المحتوى والتصميم</h3><div class="chips"><span class="chip">Photoshop</span><span class="chip">تصميم بطاقات</span><span class="chip">ترجمة عربي ↔ إنجليزي</span><span class="chip">خدمة العملاء</span></div></div>
-</div></section>
-
-<section id="about"><div class="wrap">
-<h2>الخبرة والتعليم</h2><p class="sub">خلفية تقنية وعملية في الدعم الفني وخدمة العملاء، ثم العمل الحر.</p>
-<div class="tl">
-<div><em>فريلانس</em><h3>خدمات رقمية على خمسات ومستقل</h3><p>أتمتة، Excel، تحويل ملفات، ترجمة، إدخال بيانات، وتأمين مواقع بشهادات SSL.</p></div>
-<div><em>2019 - 2021</em><h3>IT Help Desk، أمريكانا</h3><p>حل مشكلات الإنترنت، تثبيت البرامج، دعم الأجهزة الطرفية والشبكة.</p></div>
-<div><em>الدعم الفني</em><h3>Technical Support، أورنج مصر</h3><p>دعم عملاء الإنترنت المنزلي، والعمل على نظام Oracle Siebel CRM.</p></div>
-<div><em>التعليم</em><h3>بكالوريوس تجارة، شعبة تجارة خارجية</h3><p>مع مقررات في إدارة سلاسل الإمداد. ودبلوم نظم المعلومات الإدارية من المعهد الفني التجاري (2017 - 2018) بتقدير جيد جدًا.</p></div>
-<div><em>شهادة</em><h3>ALX</h3><p>شهادة تدريبية ضمن مسار التطوير المهني.</p></div>
+<div class="grid g2 g2d">
+<div class="card sk"><h3>الأتمتة والذكاء الاصطناعي</h3><div class="chips"><span class="chip">n8n</span><span class="chip">REST APIs</span><span class="chip">Webhooks</span><span class="chip">بوتات تيليجرام</span><span class="chip">واتساب</span><span class="chip">نماذج الذكاء الاصطناعي</span><span class="chip">Python</span></div></div>
+<div class="card sk"><h3>البيانات والمكتب</h3><div class="chips"><span class="chip">Excel</span><span class="chip">لوحات البيانات</span><span class="chip">تنظيف البيانات</span><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">إدخال البيانات</span></div></div>
+<div class="card sk"><h3>الدعم الفني والأنظمة</h3><div class="chips"><span class="chip">Windows</span><span class="chip">Windows Server</span><span class="chip">أساسيات الشبكات</span><span class="chip">Oracle Siebel CRM</span><span class="chip">SSL / HTTPS</span><span class="chip">دعم وتدريب المستخدمين</span></div></div>
+<div class="card sk"><h3>المحتوى والتصميم</h3><div class="chips"><span class="chip">Photoshop</span><span class="chip">تصميم بطاقات</span><span class="chip">ترجمة عربي ↔ إنجليزي</span><span class="chip">خدمة العملاء</span></div></div>
 </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="wrap">
-<h2>لنبدأ مشروعك</h2>
-<p class="sub">راسلني بالبريد الإلكتروني، أو اطلب الخدمة عبر حسابي على المنصتين.</p>
-<div class="btns"><a class="btn p" href="mailto:youssef.saber1999@gmail.com">youssef.saber1999@gmail.com</a><a class="btn" href="https://khamsat.com/user/youssef-saber" target="_blank" rel="noopener">خمسات</a><a class="btn" href="https://mostaql.com/u/joosa" target="_blank" rel="noopener">مستقل</a></div>
+<section id="work"><div class="wrap">
+<h2>نماذج من أعمالي</h2><p class="sub">خمسة نماذج توضيحية، كل واحد مرفق معه ملف حقيقي يمكن فتحه وتجربته.</p>
+<div class="grid g3">
+<a class="card work" href="https://mostaql.com/portfolio/3964523" target="_blank" rel="noopener"><div class="thumb t1"><svg class="i"><use href="#file"/></svg></div><div class="b"><span class="tag">PDF</span><h3>تحويل PDF عربي إلى Word وExcel</h3><p>ملف PDF أصلي من صفحتين مع نسخة Word وجدول Excel بالأرقام نفسها.</p><span class="go">افتح النموذج ←</span></div></a>
+<a class="card work" href="https://mostaql.com/portfolio/3964526" target="_blank" rel="noopener"><div class="thumb t2"><svg class="i"><use href="#card"/></svg></div><div class="b"><span class="tag">تصميم</span><h3>بطاقة أعمال</h3><p>وجهان بمقاس 9×5 سم جاهزان للمطبعة مع صورتي الوجه والظهر.</p><span class="go">افتح النموذج ←</span></div></a>
+<a class="card work" href="https://mostaql.com/portfolio/3964527" target="_blank" rel="noopener"><div class="thumb t3"><svg class="i"><use href="#cheque"/></svg></div><div class="b"><span class="tag">أداة</span><h3>برنامج طباعة الشيكات</h3><p>ملف HTML يعمل فعلًا بدون إنترنت، مع صورة للبرنامج أثناء الاستخدام.</p><span class="go">افتح النموذج ←</span></div></a>
+<a class="card work" href="https://mostaql.com/portfolio/3964528" target="_blank" rel="noopener"><div class="thumb t4"><svg class="i"><use href="#lock"/></svg></div><div class="b"><span class="tag">أمان</span><h3>شهادة SSL وتأمين الموقع</h3><p>تقرير قبل وبعد وملف إعداد nginx جاهز للتطبيق.</p><span class="go">افتح النموذج ←</span></div></a>
+<a class="card work" href="https://mostaql.com/portfolio/3964529" target="_blank" rel="noopener"><div class="thumb t5"><svg class="i"><use href="#lang"/></svg></div><div class="b"><span class="tag">ترجمة</span><h3>ترجمة إنجليزي ↔ عربي</h3><p>ملف PDF بالنص الإنجليزي والترجمة العربية جنبًا إلى جنب.</p><span class="go">افتح النموذج ←</span></div></a>
+<a class="card work" href="https://mostaql.com/u/joosa/portfolio" target="_blank" rel="noopener"><div class="thumb t6"><svg class="i"><use href="#grid"/></svg></div><div class="b"><span class="tag">الكل</span><h3>كل الأعمال على مستقل</h3><p>المعرض الكامل، وفيه أنظمة الأتمتة والمساعدات الذكية.</p><span class="go">المعرض الكامل ←</span></div></a>
+</div>
+<p class="note">النماذج الخمسة توضيحية أنشأتها لعرض طريقة العمل، وليست مشاريع لعملاء سابقين.</p>
 </div></section>
-</main>
+
+<section id="reviews"><div class="wrap">
+<h2>رأي عميل</h2><p class="sub">التقييم الوحيد المنشور على خمسات حتى الآن، منقول كما كُتب.</p>
+<div class="grid g2 g2d">
+<figure class="card rv"><div class="stars" aria-label="5 من 5">★★★★★</div>
+<blockquote>العمل جدا ممتاز وعلى حسب الاتفاق</blockquote>
+<figcaption><b>محمد ا.</b> مشتري على خمسات<br><small>خدمة: تحويل ملفات PDF عربي إلى Word أو Excel، قبل نحو سنة ونصف</small></figcaption>
+<a class="go" href="https://khamsat.com/user/youssef-saber/reviews" target="_blank" rel="noopener">شاهد التقييم على خمسات ←</a></figure>
+<div class="card exr"><h3>خبرة عملية خارج المنصات</h3>
+<ul>
+<li>دعم عملاء الإنترنت المنزلي وحل أعطالهم في أورنج مصر.</li>
+<li>العمل اليومي على نظام Oracle Siebel CRM.</li>
+<li>حل مشكلات الإنترنت وتثبيت البرامج وصيانة الأجهزة الطرفية والشبكة في أمريكانا.</li>
+<li>أعمال مباشرة مع عملاء في Excel والترجمة وتحويل الملفات والمواقع.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="process"><div class="wrap">
+<h2>كيف أعمل</h2><p class="sub">أربع خطوات واضحة من الفكرة إلى التسليم.</p>
+<div class="grid g2 g2d steps">
+<div class="card step"><h3>أفهم المطلوب</h3><p>نحدد الهدف والمدخلات والنتيجة المتوقعة قبل أي عمل.</p></div>
+<div class="card step"><h3>أبني وأجرّب</h3><p>أبني الحل وأختبره على بياناتك قبل التسليم.</p></div>
+<div class="card step"><h3>أسلّم مع الشرح</h3><p>ملفات جاهزة مع شرح طريقة التشغيل وتوثيق كل خطوة.</p></div>
+<div class="card step"><h3>تعديل بعد التسليم</h3><p>أراجع معك الملاحظات وأعدّل ما يلزم.</p></div>
+</div>
+</div></section>
+
+<section id="exp"><div class="wrap">
+<h2>الخبرة والتعليم</h2><p class="sub">خلفية في الدعم الفني وخدمة العملاء، ثم العمل الحر.</p>
+<div class="tl">
+<div class="card"><em>فريلانس</em><h3>خدمات رقمية على خمسات ومستقل</h3><p>أتمتة، Excel، تحويل ملفات، ترجمة، إدخال بيانات، وتأمين مواقع بشهادات SSL.</p></div>
+<div class="card"><em>2019 - 2021</em><h3>IT Help Desk، أمريكانا</h3><p>حل مشكلات الإنترنت، تثبيت البرامج، دعم الأجهزة الطرفية والشبكة.</p></div>
+<div class="card"><em>الدعم الفني</em><h3>Technical Support، أورنج مصر</h3><p>دعم عملاء الإنترنت المنزلي، والعمل على نظام Oracle Siebel CRM.</p></div>
+<div class="card"><em>التعليم</em><h3>بكالوريوس تجارة، شعبة تجارة خارجية</h3><p>مع مقررات في إدارة سلاسل الإمداد. ودبلوم نظم المعلومات الإدارية من المعهد الفني التجاري (2017 - 2018) بتقدير جيد جدًا.</p></div>
+<div class="card"><em>شهادة</em><h3>ALX</h3><p>شهادة تدريبية ضمن مسار التطوير المهني.</p></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>تواصل معي</h2><p class="sub">راسلني بالبريد الإلكتروني، أو اطلب الخدمة عبر حسابي على المنصتين.</p>
+<div class="card ct">
+<a class="mail" href="mailto:youssef.saber1999@gmail.com">youssef.saber1999@gmail.com</a>
+<div class="hbtns"><a class="btn" href="https://khamsat.com/user/youssef-saber" target="_blank" rel="noopener">خمسات</a><a class="btn o" href="https://mostaql.com/u/joosa" target="_blank" rel="noopener">مستقل</a></div>
+</div>
+</div></section>
 <footer>© 2026 يوسف صابر</footer>
+</main>
+<a class="up" id="up" href="#home" aria-label="للأعلى"><svg class="i"><use href="#up"/></svg></a>
+<script>
+(function(){
+var d=document.documentElement;
+function icon(){document.querySelectorAll('.tg use').forEach(function(u){u.setAttribute('href',d.dataset.theme==='dark'?'#sun':'#moon')})}
+icon();
+document.querySelectorAll('.tg').forEach(function(b){b.addEventListener('click',function(){var t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}icon()})});
+var mb=document.getElementById('mb'),m=document.getElementById('menu');
+mb.addEventListener('click',function(){var o=m.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('open')});
+var up=document.getElementById('up');
+addEventListener('scroll',function(){up.classList.toggle('show',scrollY>500)},{passive:true});
+var roles=['أتمتة سير العمل','مساعدات ذكية','Excel وتحليل البيانات','تأمين المواقع SSL','ترجمة وتحويل ملفات'],r=document.getElementById('role'),i=0,j=0,del=false;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){r.textContent=roles[0];return}
+function tick(){var w=roles[i];j+=del?-1:1;r.textContent=w.slice(0,j);var t=del?40:90;if(!del&&j===w.length){del=true;t=1400}else if(del&&j===0){del=false;i=(i+1)%roles.length;t=300}setTimeout(tick,t)}
+tick();
+})();
+</script>
 </body>
 </html>
